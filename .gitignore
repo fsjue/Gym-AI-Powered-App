@@ -1,0 +1,19 @@
+# Backend
+backend/.venv
+backend/__pycache__
+backend/**/__pycache__
+backend/.env
+
+# Mobile
+mobile/node_modules
+mobile/.env
+mobile/android/build
+mobile/android/app/build
+mobile/ios/build
+mobile/*.jsbundle
+
+# IDE / OS
+.DS_Store
+.idea
+*.swp
+*.swo

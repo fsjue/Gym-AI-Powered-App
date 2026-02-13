@@ -1,0 +1,13 @@
+# Local development: docker compose up
+# API at http://localhost:8000
+# Docs at http://localhost:8000/docs
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - ENV=development
+    # Optional: mount app for live reload (override CMD for uvicorn --reload)
+    # volumes:
+    #   - ./app:/app/app

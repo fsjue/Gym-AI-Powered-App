@@ -1,0 +1,8 @@
+# FastAPI & server
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+
+# Future: CV & math (Phase 2)
+# mediapipe>=0.10.0
+# numpy>=1.24.0
+# scipy>=1.11.0
