@@ -1,6 +1,17 @@
 # Formaxxing API
 
-FastAPI backend for form analysis (MediaPipe, DTW, RMSE in Phase 2).
+FastAPI backend for form analysis. **Phase 2:** MediaPipe keypoint extraction, DTW alignment, RMSE scoring.
+
+## Endpoints
+
+- `GET /` — Hello World  
+- `GET /health` — Health check  
+- `POST /analyze` — Form analysis: send `lift_type` (squat | deadlift | bench) and `frame_images_b64` (list of base64-encoded JPEG/PNG images). Returns `rmse_score`, `angle_rmse` per joint, and `frames_aligned`.
+
+Example body:
+```json
+{"lift_type": "squat", "frame_images_b64": ["<base64 string of image 1>", "..."]}
+```
 
 ## Run locally (no Docker)
 
@@ -21,8 +32,10 @@ uvicorn app.main:app --reload --port 8000
 docker compose up --build
 ```
 
-## Deploy to Railway
+## Deploy
 
-1. Connect repo; set root to `backend` (or use `backend/Dockerfile`).
-2. Expose port 8000.
-3. No env required for Hello World.
+Use one of these (root directory = `backend`, port 8000). No env required for Hello World.
+
+- **Render:** New Web Service → connect repo → Root Directory `backend`, Environment **Docker**. [Docs](https://render.com/docs/docker).
+- **Fly.io:** `cd backend && fly launch --no-deploy` then `fly deploy`. Set `internal_port = 8000` in `fly.toml` if needed.
+- **Railway:** Connect repo, set Root Directory to `backend`, expose port 8000.
